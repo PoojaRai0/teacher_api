@@ -7,9 +7,7 @@ let teacherList=[
         {name:"hena",email:"hena@gmail.com",age:49,num:"9876456789"},
         {name:"amrit",email:"amrit@gmail.com",age:29,num:"9876456789"},
         {name:"nagma",email:"nagma@gmail.com",age:29,num:"9876789098"},
-        {name:"laddu",email:"laddu@gmail.com",age:23,num:"987777765"},
-
-       
+        {name:"laddu",email:"laddu@gmail.com",age:23,num:"987777765"},      
 ];
 
 app.get("/teacher",(request,response)=>{
@@ -17,16 +15,23 @@ app.get("/teacher",(request,response)=>{
 });
 
 app.post("/teacher",(request,response)=>{
-        const name=request.body.name
-        const email=request.body.email
-        const age=request.body.age
-        const num=request.body.num
-        let teacher={idKey:teacherList.length+1,nameKey:name,emailKey:email,ageKey:age,numKey:num}
+        const {name,email,age,num}=request.body;
+        const teacher={
+                idKey:teacherList.length+1,
+                nameKey:name,
+                emailKey:email,
+                ageKey:age,
+                numKey:num
+        }
         teacherList.push(teacher);
+        if(error) throw new Error("error");
         
-        response.status(201).json(teacherList);
+        response.status(201).json({
+                message:"inserted successfully",
+                teacher:teacher
+        });
         
-         });
+        });
 
 app.put("/teacher/:id",(request,response)=>{
 
@@ -52,18 +57,18 @@ app.put("/teacher/:id",(request,response)=>{
 });
 
 
-app.delete("/teacher/:id",(request,response)=>{
-let id = request.params.id
-let index=teacherList.findIndex((t)=>t.idKey==id)
-if(index!==-1){
-        return response.status(404).json( { message:"deleted"} )}
+// app.delete("/teacher/:id",(request,response)=>{
+// let id = request.params.id
+// let index=teacherList.findIndex((t)=>t.idKey==id)
+// if(index!==-1){
+//         return response.status(404).json( { message:"deleted"} )}
   
-})
-teacherList.splice(index,1);
+// })
+// teacherList.splice(index,1);
 
-response.status(200).json({message:"deleted",
-        remaining :teacherList
-});
+// response.status(200).json({message:"deleted",
+//         remaining :teacherList
+// });
 
 
 
